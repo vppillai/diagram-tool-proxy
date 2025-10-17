@@ -1,0 +1,63 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+
+  - repo: https://github.com/koalaman/shellcheck-precommit
+    rev: v0.9.0
+    hooks:
+      - id: shellcheck
+        files: \.(sh|bash)$
+        args: [-x]
+
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.37.0
+    hooks:
+      - id: markdownlint
+        files: \.md$
+        args: [--fix]
+
+  - repo: local
+    hooks:
+      - id: nginx-config-generation
+        name: Test nginx config generation
+        entry: ./generate-config.sh
+        language: script
+        files: \.(env|template)$
+        pass_filenames: false
+
+      - id: docker-compose-validation
+        name: Validate docker-compose.yml
+        entry: docker-compose
+        args: [config, -q]
+        language: system
+        files: docker-compose\.ya?ml$
+        pass_filenames: false
+
+      - id: env-validation
+        name: Validate .env file
+        entry: bash
+        args:
+          - -c
+          - |
+            if [ -f .env ]; then
+              # Check for required variables
+              required_vars=("PROXY_EXTERNAL_PORT" "DOCCODE_HOSTNAME_1" "CANVAS_HOSTNAME")
+              for var in "${required_vars[@]}"; do
+                if ! grep -q "^${var}=" .env; then
+                  echo "Required variable $var not found in .env"
+                  exit 1
+                fi
+              done
+            fi
+        language: system
+        files: \.env$
+        pass_filenames: false

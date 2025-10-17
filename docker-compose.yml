@@ -1,0 +1,17 @@
+services:
+  nginx-proxy:
+    image: nginx:1.27
+    container_name: nginx-proxy
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "${PROXY_EXTERNAL_PORT}:${PROXY_INTERNAL_PORT}"
+    environment:
+      - PROXY_INTERNAL_PORT=${PROXY_INTERNAL_PORT}
+      - BACKEND_HOST=${BACKEND_HOST}
+      - DOCCODE_BACKEND_PORT=${DOCCODE_BACKEND_PORT}
+      - CANVAS_BACKEND_PORT=${CANVAS_BACKEND_PORT}
+      - DOCCODE_HOSTNAME_1=${DOCCODE_HOSTNAME_1}
+      - DOCCODE_HOSTNAME_2=${DOCCODE_HOSTNAME_2}
+      - CANVAS_HOSTNAME=${CANVAS_HOSTNAME}
+    restart: unless-stopped

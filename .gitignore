@@ -1,0 +1,31 @@
+# Generated configuration files (auto-created from templates)
+nginx.conf
+
+# Docker/Runtime files
+docker-compose.override.yml
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
+
+# Editor/IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+Thumbs.db
+
+#ai assistant files
+.claude/
+
+# CI/CD related files
+trivy-results.sarif
+.coverage
+coverage.xml
+
+# Pre-commit cache
+.pre-commit-cache/

@@ -1,0 +1,23 @@
+events {}
+
+stream {
+    map $ssl_preread_server_name $backend {
+        __DOCCODE_HOSTNAME_1__ doccode_backend;
+        __DOCCODE_HOSTNAME_2__ doccode_backend;
+        __CANVAS_HOSTNAME__     canvas_backend;
+    }
+
+    upstream doccode_backend {
+        server __BACKEND_HOST__:__DOCCODE_BACKEND_PORT__;
+    }
+
+    upstream canvas_backend {
+        server __BACKEND_HOST__:__CANVAS_BACKEND_PORT__;
+    }
+
+    server {
+        listen __PROXY_INTERNAL_PORT__;
+        proxy_pass $backend;
+        ssl_preread on;
+    }
+}
